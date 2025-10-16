@@ -1,0 +1,411 @@
+/* Portfolio Styles */
+
+:root {
+    /* Colors */
+    --primary: hsl(250, 70%, 60%);
+    --primary-glow: hsl(250, 80%, 70%);
+    --secondary: hsl(210, 100%, 50%);
+    --accent: hsl(280, 85%, 65%);
+    --muted: hsl(220, 15%, 95%);
+    --muted-foreground: hsl(220, 10%, 45%);
+    --foreground: hsl(222, 47%, 11%);
+    --border: hsl(220, 15%, 90%);
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(250, 70%, 60%), hsl(280, 85%, 65%));
+    --gradient-secondary: linear-gradient(135deg, hsl(210, 100%, 50%), hsl(250, 70%, 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(250, 70%, 60%) 0%, hsl(280, 85%, 65%) 50%, hsl(210, 100%, 50%) 100%);
+    
+    /* Shadows */
+    --shadow-primary: 0 10px 40px -10px hsla(250, 70%, 60%, 0.3);
+    --shadow-card: 0 4px 20px hsla(220, 15%, 20%, 0.08);
+    --shadow-hover: 0 12px 48px -8px hsla(250, 70%, 60%, 0.35);
+    
+    /* Other */
+    --radius: 0.75rem;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--foreground);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Utility Classes */
+.gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.bg-muted {
+    background-color: var(--muted);
+}
+
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.section-subtitle {
+    color: var(--primary);
+}
+
+/* Icon Sizes */
+.icon-sm {
+    width: 18px;
+    height: 18px;
+}
+
+.icon-md {
+    width: 20px;
+    height: 20px;
+}
+
+.icon-lg {
+    width: 24px;
+    height: 24px;
+}
+
+.icon-xl {
+    width: 32px;
+    height: 32px;
+}
+
+/* Navigation */
+.navbar-custom {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-card);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+}
+
+.navbar-custom .nav-link {
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+}
+
+.navbar-custom .nav-link:hover {
+    background-color: var(--muted);
+    color: var(--primary);
+}
+
+/* Hero Section */
+.hero-section {
+    background: var(--gradient-hero);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    color: white;
+    padding-top: 100px;
+}
+
+.hero-subtitle {
+    font-weight: 400;
+    opacity: 0.95;
+}
+
+.hero-description {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.btn-custom {
+    border-radius: var(--radius);
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.btn-outline-custom {
+    border-radius: var(--radius);
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    border-width: 2px;
+    transition: var(--transition);
+}
+
+.social-icon {
+    color: white;
+    transition: var(--transition);
+    display: inline-flex;
+}
+
+.social-icon:hover {
+    transform: scale(1.2);
+    color: white;
+}
+
+.location-info {
+    opacity: 0.9;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Cards */
+.card {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+}
+
+.card-hover {
+    transition: var(--transition);
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Skills Section */
+.skill-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skill-badge {
+    background: linear-gradient(135deg, hsla(250, 70%, 60%, 0.1), hsla(280, 85%, 65%, 0.1));
+    color: var(--foreground);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.skill-badge:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-primary);
+}
+
+/* Experience Section */
+.experience-card {
+    overflow: hidden;
+}
+
+.card-accent {
+    height: 6px;
+    background: var(--gradient-primary);
+}
+
+.experience-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Projects Section */
+.project-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius);
+    background: var(--gradient-secondary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.project-description {
+    line-height: 1.8;
+}
+
+.tech-badge {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: var(--radius);
+}
+
+/* Education Section */
+.education-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.achievement-box {
+    padding: 0.75rem;
+    text-align: center;
+    background: linear-gradient(135deg, hsla(250, 70%, 60%, 0.1), hsla(280, 85%, 65%, 0.1));
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    color: var(--primary);
+}
+
+/* Certificates Section */
+.certificate-card {
+    overflow: hidden;
+}
+
+.certificate-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Languages Section */
+.progress {
+    background-color: var(--muted);
+    border-radius: var(--radius);
+}
+
+.progress-gradient {
+    background: var(--gradient-primary);
+    border-radius: var(--radius);
+}
+
+/* Contact Section */
+.contact-section {
+    background: var(--gradient-hero);
+    color: white;
+    padding: 5rem 0;
+}
+
+.contact-subtitle {
+    opacity: 0.9;
+}
+
+.contact-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius);
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+.contact-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.contact-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-link {
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.contact-link:hover {
+    color: white;
+    opacity: 1;
+}
+
+.contact-text {
+    opacity: 0.9;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.contact-social-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.contact-social-icon:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+    color: white;
+}
+
+.footer-border {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-text {
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-section {
+        padding-top: 80px;
+    }
+    
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    
+    .h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Section Padding Adjustments */
+section {
+    scroll-margin-top: 70px;
+}
